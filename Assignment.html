@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SimpleShield Cybersecurity – Protection for Small Businesses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #1e88e5;   /* Trustworthy blue [web:47][web:53][web:56] */
+      --primary-dark: #1565c0;
+      --accent: #ff7043;    /* Warm accent for CTAs [web:52][web:60] */
+      --bg: #f4f7fb;
+      --text: #1a1a1a;
+      --muted: #607d8b;
+      --card: #ffffff;
+      --border: #dde3f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffffee;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .nav-links a {
+      margin-left: 1.2rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--primary-dark); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-primary:hover { opacity: 0.95; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      border: 1px solid var(--primary-dark);
+      padding: 0.6rem 1.3rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    section {
+      padding: 3rem 0 2.5rem;
+      scroll-margin-top: 80px;
+    }
+    h1, h2, h3 {
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+    h2 { font-size: 1.8rem; }
+    h3 { font-size: 1.15rem; }
+    p { color: #263238; }
+
+    .grid {
+      display: grid;
+      gap: 1.8rem;
+    }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 0.9rem;
+      border: 1px solid var(--border);
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 12px 30px rgba(15, 35, 95, 0.06);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: #e3f2fd;
+      color: var(--primary-dark);
+      margin-right: 0.4rem;
+    }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    ul { padding-left: 1rem; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      gap: 2rem;
+      padding-top: 2.5rem;
+      padding-bottom: 2.5rem;
+    }
+    @media (min-width: 768px) {
+      .hero { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
+    }
+    .hero-title { font-size: 2.3rem; margin-bottom: 0.8rem; }
+    .hero-subtitle { font-size: 1.05rem; max-width: 32rem; margin-bottom: 1.2rem; }
+    .hero-visual {
+      background: radial-gradient(circle at top, #e3f2fd, #cfd8dc);
+      border-radius: 1.2rem;
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .shield {
+      width: 72px;
+      height: 90px;
+      border-radius: 50px 50px 16px 16px;
+      border: 3px solid #ffffff;
+      background: linear-gradient(145deg, var(--primary-dark), var(--primary));
+      margin-bottom: 1rem;
+    }
+    .storefront {
+      width: 100%;
+      border-radius: 0.8rem;
+      background: #fff;
+      padding: 1rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+      font-size: 0.85rem;
+    }
+    .storefront-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #cfd8dc;
+    }
+
+    /* Pricing table */
+    .pricing-table {
+      display: grid;
+      gap: 1.5rem;
+    }
+    @media (min-width: 900px) {
+      .pricing-table { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .plan {
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 1.6rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plan.popular {
+      border-width: 2px;
+      border-color: var(--primary);
+      box-shadow: 0 18px 45px rgba(21, 101, 192, 0.16);
+      transform: translateY(-4px);
+    }
+    .plan-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .plan-price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .plan ul { list-style: none; padding-left: 0; margin: 0.5rem 0 1.1rem; }
+    .plan li { font-size: 0.9rem; margin-bottom: 0.35rem; }
+
+    .faq-item {
+      margin-bottom: 0.9rem;
+    }
+    .faq-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+      color: var(--primary-dark);
+    }
+    .faq-item p {
+      font-size: 0.9rem;
+      color: #455a64;
+    }
+
+    /* Forms */
+    form {
+      display: grid;
+      gap: 0.7rem;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #37474f;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(30, 136, 229, 0.15);
+    }
+    textarea { min-height: 100px; resize: vertical; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      margin-top: 1rem;
+      background: #fff;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-links a {
+      margin-right: 1rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">SimpleShield Cybersecurity</div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#blog">Resources</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn-outline">Book Free Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME / LANDING -->
+    <section id="home">
+      <div class="hero">
+        <div>
+          <span class="badge">Cybersecurity for local businesses</span>
+          <h1 class="hero-title">Cybersecurity made simple for small businesses.</h1>
+          <p class="hero-subtitle">
+            Affordable protection, 24/7 monitoring, and real human support — so you can focus on running your business.
+          </p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem;">
+            <a href="#contact" class="btn-primary">Get Your Free Cyber Risk Audit</a>
+            <a href="#pricing" class="btn-outline">See Our Plans</a>
+          </div>
+          <p class="muted" style="font-size:0.85rem;">
+            No jargon. No long-term contracts. Just clear protection that grows with your business.
+          </p>
+          <div style="margin-top:1rem; font-size:0.8rem; color:var(--muted);">
+            <strong>Trusted by local shops, clinics, and service businesses.</strong>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="shield"></div>
+          <div class="storefront">
+            <div class="storefront-header">
+              <div style="font-weight:600;">Local Storefront</div>
+              <div style="display:flex; gap:4px;">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+              </div>
+            </div>
+            <p style="margin-bottom:0.4rem;">Connected, backed up, and monitored 24/7.</p>
+            <p class="muted" style="font-size:0.78rem;">
+              Phishing blocked · Ransomware contained · Data safely backed up.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem & Solution -->
+      <div class="card" style="margin-top:1rem;">
+        <h2>Small businesses are the #1 target for cyberattacks.</h2>
+        <p class="muted" style="margin-bottom:1.3rem;">
+          Most attacks start with a simple email or weak password — and they can shut a business down in minutes.
+        </p>
+        <div class="grid grid-3">
+          <div>
+            <h3>Phishing</h3>
+            <p class="muted">Fake emails that trick staff into clicking dangerous links or sharing passwords.</p>
+          </div>
+          <div>
+            <h3>Ransomware</h3>
+            <p class="muted">Malware that locks your systems and demands payment to release your own data.</p>
+          </div>
+          <div>
+            <h3>Data Loss</h3>
+            <p class="muted">Hardware failures, mistakes, or attacks that delete vital customer and business data.</p>
+          </div>
+        </div>
+        <p style="margin-top:1.4rem;">
+          We keep your business safe with protection built for you — not just for big corporations.
+        </p>
+      </div>
+
+      <!-- Features / Benefits -->
+      <section>
+        <h2>Everything you need to stay secure.</h2>
+        <p class="muted" style="margin-bottom:1.5rem;">
+          Practical protection, clear reporting, and real people you can talk to when you need help.
+        </p>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>✅ 24/7 Monitoring</h3>
+            <p class="muted">We watch your systems day and night and alert you before small issues become big problems.</p>
+          </div>
+          <div class="card">
+            <h3>🧠 Employee Training</h3>
+            <p class="muted">Short, plain-English training to help staff spot phishing, scams, and risky behaviour.</p>
+          </div>
+          <div class="card">
+            <h3>🔒 Secure Backups</h3>
+            <p class="muted">Automatic, encrypted backups so you can recover quickly if something goes wrong.</p>
+          </div>
+          <div class="card">
+            <h3>📊 Simple Monthly Reports</h3>
+            <p class="muted">Clear summaries of threats blocked and actions taken, in language everyone can understand.</p>
+          </div>
+          <div class="card">
+            <h3>☎️ Local Human Support</h3>
+            <p class="muted">Talk to real people who know your business, not a chatbot or overseas call centre.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust / Social Proof -->
+      <section>
+        <h2>Trusted, audited, and compliant.</h2>
+        <div class="grid grid-2">
+          <div>
+            <h3>Certifications & Compliance</h3>
+            <ul class="muted">
+              <li>Cyber Essentials ready support.</li>
+              <li>Guidance aligned with GDPR best practices.</li>
+              <li>Secure configurations and backup policies designed for small businesses.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What our clients say</h3>
+            <p class="muted" style="font-style:italic;">
+              “We went from worrying about every strange email to feeling confident our data is protected.”
+            </p>
+            <p class="muted">— Sarah, owner of a local accountancy firm</p>
+            <p class="muted" style="margin-top:0.7rem;">
+              Join other shops, clinics, and service providers who now sleep easier knowing their systems are monitored.
+            </p>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem; font-size:0.85rem;" class="muted">
+          Logos here: [Local Chamber of Commerce] · [IT partners] · [Local business network]
+        </div>
+      </section>
+
+      <!-- Pricing preview -->
+      <section>
+        <h2>Clear pricing, no surprises.</h2>
+        <p class="muted" style="margin-bottom:1.5rem;">
+          Choose a plan that matches your size today. You can upgrade as your business grows.
+        </p>
+        <div class="pricing-table">
+          <div class="plan">
+            <div>
+              <div class="plan-label">Basic</div>
+              <div class="plan-price">£49<span style="font-size:0.8rem; font-weight:400;">/mo</span></div>
+              <p class="muted">Essential protection for solo and micro businesses.</p>
+              <ul>
+                <li>Antivirus & basic phishing protection</li>
+                <li>Secure offsite backups</li>
+                <li>Email support during business hours</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn-outline">Compare this plan</a>
+          </div>
+          <div class="plan popular">
+            <div>
+              <div class="plan-label">Most Popular</div>
+              <div class="plan-price">£99<span style="font-size:0.8rem; font-weight:400;">/mo</span></div>
+              <p class="muted">For growing teams that need stronger, ongoing protection.</p>
+              <ul>
+                <li>Everything in Basic</li>
+                <li>Advanced backups & monthly reports</li>
+                <li>Staff phishing training</li>
+                <li>Priority email & phone support</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn-primary">Compare Plans</a>
+          </div>
+          <div class="plan">
+            <div>
+              <div class="plan-label">Premium</div>
+              <div class="plan-price">£199<span style="font-size:0.8rem; font-weight:400;">/mo</span></div>
+              <p class="muted">For multi-site businesses that can’t afford downtime.</p>
+              <ul>
+                <li>Everything in Standard</li>
+                <li>On-site audits & reviews</li>
+                <li>Priority response & incident support</li>
+                <li>Compliance and policy support</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn-outline">Talk about Premium</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA + short form -->
+      <section>
+        <div class="card">
+          <div class="grid grid-2">
+            <div>
+              <h2>Book your free cyber audit.</h2>
+              <p class="muted">
+                Share a few details and we will review your current setup, highlight key risks, and give you a simple action plan.
+              </p>
+            </div>
+            <div>
+              <form>
+                <div>
+                  <label for="cta-name">Name</label>
+                  <input id="cta-name" name="name" placeholder="Jane Smith" />
+                </div>
+                <div>
+                  <label for="cta-business">Business name</label>
+                  <input id="cta-business" name="business" placeholder="Smith & Co Accountants" />
+                </div>
+                <div>
+                  <label for="cta-email">Work email</label>
+                  <input id="cta-email" name="email" type="email" placeholder="you@business.co.uk" />
+                </div>
+                <button type="submit" class="btn-primary">Get My Free Audit</button>
+                <p class="muted" style="font-size:0.8rem;">
+                  We respect your privacy. We will never sell your data and we only contact you about cybersecurity.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- 2. SERVICES -->
+    <section id="services">
+      <h2>End-to-end cybersecurity protection for local businesses.</h2>
+      <p class="muted" style="margin-bottom:1.6rem;">
+        From prevention to response, we cover the full lifecycle so you do not have to manage multiple providers.
+      </p>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Threat Monitoring & Alerts</h3>
+          <p class="muted">Continuous monitoring for suspicious activity with clear alerts and guidance when something needs attention.</p>
+        </div>
+        <div class="card">
+          <h3>Data Backup & Recovery</h3>
+          <p class="muted">Automatic, tested backups and step-by-step recovery support if you ever need to restore your systems.</p>
+        </div>
+        <div class="card">
+          <h3>Email & Phishing Protection</h3>
+          <p class="muted">Filters, policies, and training that work together to block dangerous emails before they reach your team.</p>
+        </div>
+        <div class="card">
+          <h3>Compliance & Reporting</h3>
+          <p class="muted">Support for Cyber Essentials and GDPR readiness with simple reports you can share with regulators or insurers.</p>
+        </div>
+        <div class="card">
+          <h3>Staff Training</h3>
+          <p class="muted">Regular bite-sized sessions and resources to help staff build good cyber habits and stay alert.</p>
+        </div>
+        <div class="card">
+          <h3>Security Audits & Incident Response</h3>
+          <p class="muted">Periodic reviews to identify gaps and a clear plan if an incident occurs, so you know exactly what to do.</p>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <a href="#contact" class="btn-primary">Talk to a Security Expert</a>
+      </div>
+    </section>
+
+    <!-- 3. PRICING -->
+    <section id="pricing">
+      <h2>Simple, transparent pricing.</h2>
+      <p class="muted" style="margin-bottom:1.5rem;">
+        No surprise fees. Cancel or change your plan with 30 days’ notice.
+      </p>
+
+      <div class="pricing-table">
+        <div class="plan">
+          <div>
+            <div class="plan-label">Basic</div>
+            <div class="plan-price">£49<span style="font-size:0.8rem; font-weight:400;">/mo</span></div>
+            <p class="muted">Antivirus, phishing protection, and basic support.</p>
+            <ul>
+              <li>Core antivirus protection</li>
+              <li>Email phishing filters</li>
+              <li>Secure cloud backups</li>
+              <li>Email support (Mon–Fri)</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn-outline">Get Started</a>
+        </div>
+
+        <div class="plan popular">
+          <div>
+            <div class="plan-label">Standard</div>
+            <div class="plan-price">£99<span style="font-size:0.8rem; font-weight:400;">/mo</span></div>
+            <p class="muted">Our most popular plan for growing teams.</p>
+            <ul>
+              <li>Everything in Basic</li>
+              <li>Automated backups & restore support</li>
+              <li>Monthly security reports</li>
+              <li>Staff phishing simulations & training</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn-primary">Most Popular</a>
+        </div>
+
+        <div class="plan">
+          <div>
+            <div class="plan-label">Premium</div>
+            <div class="plan-price">£199<span style="font-size:0.8rem; font-weight:400;">/mo</span></div>
+            <p class="muted">For businesses that need hands-on support.</p>
+            <ul>
+              <li>Everything in Standard</li>
+              <li>On-site security audits</li>
+              <li>Priority incident response</li>
+              <li>Dedicated account manager</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn-outline">Book Demo</a>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div style="margin-top:2rem;">
+        <h3>Frequently asked questions</h3>
+        <div class="faq-item">
+          <h4>Can I cancel anytime?</h4>
+          <p>Yes. You can cancel or change your plan with 30 days’ notice, and we will help you transition safely.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Is setup included?</h4>
+          <p>Setup is included in all plans. We configure protection, backups, and training so you are secure from day one.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do you serve my industry?</h4>
+          <p>We work with shops, professional services, healthcare, and more. If you handle customer data, we can help you protect it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT -->
+    <section id="about">
+      <h2>About SimpleShield Cybersecurity</h2>
+      <p class="muted" style="margin-bottom:1.2rem;">
+        We believe every small business deserves enterprise-grade protection.
+      </p>
+      <div class="grid grid-2">
+        <div>
+          <h3>Our mission</h3>
+          <p class="muted">
+            SimpleShield was created to give local businesses the same level of protection as big companies — without the complexity, jargon, or huge price tags.
+          </p>
+          <p class="muted">
+            We focus on practical steps, clear communication, and long-term partnerships built on trust.
+          </p>
+        </div>
+        <div>
+          <h3>Our story</h3>
+          <p class="muted">
+            After years working in enterprise IT and cybersecurity, our founders saw how many small organisations were left exposed. They set out to design services tailored to real-world small business needs.
+          </p>
+          <p class="muted">
+            Today, our team combines technical expertise with a friendly, local approach so you always know who is looking after your systems.
+          </p>
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-top:1.6rem;">
+        <div>
+          <h3>Values</h3>
+          <ul class="muted">
+            <li><strong>Transparency</strong> – clear pricing, plain language, no hidden extras.</li>
+            <li><strong>Simplicity</strong> – we handle complexity so you can stay focused on your customers.</li>
+            <li><strong>Protection</strong> – we treat your data like our own.</li>
+            <li><strong>Local Support</strong> – people you can meet, call, and trust.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications & partners</h3>
+          <p class="muted">
+            Our team holds recognised industry certifications and works with trusted local IT providers and business networks to keep you secure.
+          </p>
+          <p class="muted">
+            Ask us about Cyber Essentials support and how we can help you prepare for audits and insurer reviews.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BLOG / RESOURCES -->
+    <section id="blog">
+      <h2>Security tips & resources.</h2>
+      <p class="muted" style="margin-bottom:1.5rem;">
+        Short, practical guides to help you and your team stay safe online.
+      </p>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>5 Signs Your Business Could Be Vulnerable to a Cyberattack</h3>
+          <p class="muted">Common red flags to watch for and simple steps you can take this week to reduce your risk.</p>
+          <a href="#" class="btn-outline" style="margin-top:0.5rem;">Read article</a>
+        </div>
+        <div class="card">
+          <h3>How to Train Staff to Spot Phishing Emails</h3>
+          <p class="muted">Real examples and a simple checklist you can use in your next team meeting.</p>
+          <a href="#" class="btn-outline" style="margin-top:0.5rem;">Read article</a>
+        </div>
+        <div class="card">
+          <h3>What GDPR Means for Small Businesses</h3>
+          <p class="muted">A plain-English overview of your responsibilities and how good security helps you comply.</p>
+          <a href="#" class="btn-outline" style="margin-top:0.5rem;">Read article</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.8rem;">
+        <h3>Get monthly security tips.</h3>
+        <p class="muted">Subscribe for short, non-technical updates to keep your business and staff one step ahead of cyber threats.</p>
+        <form style="margin-top:0.8rem; max-width:400px;">
+          <div>
+            <label for="newsletter-email">Work email</label>
+            <input id="newsletter-email" type="email" placeholder="you@business.co.uk" />
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top:0.6rem;">Sign me up</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact">
+      <h2>Contact us</h2>
+      <p class="muted" style="margin-bottom:1.4rem;">
+        Ready to get protected or have a question? Send a message and we will get back to you within one business day.
+      </p>
+      <div class="grid grid-2">
+        <div class="card">
+          <form>
+            <div>
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" placeholder="Jane Smith" />
+            </div>
+            <div>
+              <label for="contact-business">Business name</label>
+              <input id="contact-business" name="business" placeholder="Your company" />
+            </div>
+            <div>
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" placeholder="you@business.co.uk" />
+            </div>
+            <div>
+              <label for="contact-message">How can we help?</label>
+              <textarea id="contact-message" name="message" placeholder="Tell us about your current setup or concerns."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Book Your Free Audit</button>
+          </form>
+        </div>
+        <div>
+          <h3>Other ways to reach us</h3>
+          <p class="muted">
+            Phone: 01234 567 890<br />
+            Email: hello@simpleshieldcyber.co.uk
+          </p>
+          <p class="muted" style="margin-top:0.6rem;">
+            Location: High Street, YourTown, UK<br />
+            We primarily serve local and regional small businesses.
+          </p>
+          <p class="muted" style="margin-top:0.6rem; font-size:0.85rem;">
+            You can also schedule a call via Calendly or your preferred meeting tool. Embed link here.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> SimpleShield Cybersecurity. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#blog">Blog</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div>
+        <a href="#">LinkedIn</a> · <a href="#">X</a> · <a href="#">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
